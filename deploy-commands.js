@@ -4,12 +4,8 @@ import { REST, Routes, SlashCommandBuilder } from 'discord.js'
 const commands = [
   new SlashCommandBuilder()
     .setName('tag')
-    .setDescription('Lấy audio hoặc video từ link TikTok')
-    .addStringOption(o=>o.setName('link').setDescription('Link TikTok').setRequired(true))
-    .addStringOption(o=>o.setName('type').setDescription('audio hoặc video').setRequired(true).addChoices(
-      { name: 'audio', value: 'audio' },
-      { name: 'video', value: 'video' }
-    )),
+    .setDescription('Lấy video từ link TikTok')
+    .addStringOption(o=>o.setName('link').setDescription('Link TikTok').setRequired(true)),
   new SlashCommandBuilder()
     .setName('help')
     .setDescription('Hướng dẫn sử dụng bot TikTok')

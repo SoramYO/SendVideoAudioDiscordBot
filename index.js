@@ -56,7 +56,8 @@ client.on(Events.InteractionCreate, async interaction => {
       const fileBuffer = await fileRes.arrayBuffer()
       const fileName = type === 'audio' ? 'audio.mp3' : 'video.mp4'
       const attachment = new AttachmentBuilder(Buffer.from(fileBuffer), { name: fileName })
-      await interaction.editReply({ files: [attachment] })
+      const message = `${interaction.user} đã gửi ${type} từ TikTok`
+      await interaction.editReply({ content: message, files: [attachment] })
     } catch (downloadError) {
       await interaction.editReply(`Lỗi khi tải xuống file ${type}.`)
     }

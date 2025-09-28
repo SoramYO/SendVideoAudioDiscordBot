@@ -122,3 +122,4 @@ Thumbs.db
 # Discord bot specific
 config.json
 bot.log
+.vercel

@@ -3,7 +3,7 @@ import { REST, Routes, SlashCommandBuilder } from 'discord.js'
 
 const commands = [
   new SlashCommandBuilder()
-    .setName('tag')
+    .setName('ttv')
     .setDescription('Lấy video từ link TikTok')
     .addStringOption(o=>o.setName('link').setDescription('Link TikTok').setRequired(true)),
   new SlashCommandBuilder()

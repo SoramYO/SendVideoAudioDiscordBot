@@ -16,8 +16,8 @@ client.on(Events.InteractionCreate, async interaction => {
       color: 0x5865F2,
       fields: [
         {
-          name: '/tag',
-          value: '**Lấy video từ link TikTok**\n\n**Cách sử dụng:**\n• `/tag link:<link_tiktok>` - Tải video\n\n**Ví dụ:**\n`/tag link:https://tiktok.com/@user/video/123`',
+          name: '/ttv',
+          value: '**Lấy video từ link TikTok**\n\n**Cách sử dụng:**\n• `/ttv link:<link_tiktok>` - Tải video\n\n**Ví dụ:**\n`/ttv link:https://tiktok.com/@user/video/123`',
           inline: false
         },
         {
@@ -34,7 +34,7 @@ client.on(Events.InteractionCreate, async interaction => {
     return
   }
   
-  if (interaction.commandName !== 'tag') return
+  if (interaction.commandName !== 'ttv') return
   const link = interaction.options.getString('link', true).trim()
   const type = 'video'
   await interaction.deferReply()

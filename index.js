@@ -1,6 +1,5 @@
 import 'dotenv/config'
 import { Client, GatewayIntentBits, Events, AttachmentBuilder } from 'discord.js'
-import { fetch } from 'undici'
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] })
 const API_BASE = 'https://tiktok.infrabases.com/'

@@ -14,7 +14,6 @@
   "type": "module",
   "dependencies": {
     "discord.js": "^14.22.1",
-    "dotenv": "^17.2.2",
-    "undici": "^7.16.0"
+    "dotenv": "^17.2.2"
   }
 }

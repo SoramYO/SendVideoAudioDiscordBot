@@ -2,7 +2,7 @@ import 'dotenv/config'
 import { Client, GatewayIntentBits, Events, AttachmentBuilder } from 'discord.js'
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] })
-const API_BASE = 'https://tiktok.infrabases.com/'
+const API_BASE = 'https://n8n.nangtam.vn/webhook/douyindl?url='
 
 client.once(Events.ClientReady, c => { console.log(`Ready ${c.user.tag}`) })
 
@@ -36,30 +36,35 @@ client.on(Events.InteractionCreate, async interaction => {
   
   if (interaction.commandName !== 'ttv') return
   const link = interaction.options.getString('link', true).trim()
-  const type = 'video'
   await interaction.deferReply()
   try {
     const url = API_BASE + encodeURIComponent(link)
     const res = await fetch(url, { method: 'GET' })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = await res.json()
-    if (!data[type] || !Array.isArray(data[type]) || data[type].length === 0) {
+    if (!Array.isArray(data) || data.length === 0) {
       await interaction.editReply('Không tìm thấy dữ liệu phù hợp.')
       return
     }
-    const out = data[type][0]
+    // Tìm video HD (DownloadMP4HD) hoặc fallback về video thường
+    const videoItem = data.find(item => item.DownloadMP4HD) || data[0]
+    const videoUrl = videoItem.DownloadMP4HD || videoItem.DownloadMP3
+    if (!videoUrl) {
+      await interaction.editReply('Không tìm thấy link video.')
+      return
+    }
     
     // Download file and send as attachment
     try {
-      const fileRes = await fetch(out)
-      if (!fileRes.ok) throw new Error(`Failed to download ${type}: ${fileRes.status}`)
+      const fileRes = await fetch(videoUrl)
+      if (!fileRes.ok) throw new Error(`Failed to download video: ${fileRes.status}`)
       const fileBuffer = await fileRes.arrayBuffer()
-      const fileName = 'video.mp4'
+      const fileName = videoUrl.includes('DownloadMP4HD') ? 'video.mp4' : 'audio.mp3'
       const attachment = new AttachmentBuilder(Buffer.from(fileBuffer), { name: fileName })
-      const message = `${interaction.user} đã gửi video từ TikTok`
+      const message = `${interaction.user} đã gửi ${fileName.includes('.mp4') ? 'video' : 'audio'} từ TikTok`
       await interaction.editReply({ content: message, files: [attachment] })
     } catch (downloadError) {
-      await interaction.editReply(`Lỗi khi tải xuống file ${type}.`)
+      await interaction.editReply(`Lỗi khi tải xuống file.`)
     }
   } catch (e) {
     await interaction.editReply('Lỗi khi gọi API hoặc xử lý phản hồi.')

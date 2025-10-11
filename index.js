@@ -17,12 +17,12 @@ client.on(Events.InteractionCreate, async interaction => {
       fields: [
         {
           name: '/ttv',
-          value: '**Lấy video từ link TikTok**\n\n**Cách sử dụng:**\n• `/ttv link:<link_tiktok>` - Tải video\n\n**Ví dụ:**\n`/ttv link:https://tiktok.com/@user/video/123`',
+          value: '**Lấy video từ link TikTok/Douyin**\n\n**Cách sử dụng:**\n• `/ttv link:<link>` - Tải video\n• Bot tự động parse URL từ đoạn text dài\n\n**Ví dụ:**\n`/ttv link:https://tiktok.com/@user/video/123`\n`/ttv link:1.56 12/21 Q@K.jC... https://v.douyin.com/4jo6vHZxDCo/ ...`',
           inline: false
         },
         {
           name: '📝 Lưu ý',
-          value: '• Link TikTok phải là link đầy đủ (bao gồm https://)\n• Bot sẽ tự động download và gửi file video trực tiếp\n• File video: .mp4',
+          value: '• Link TikTok/Douyin phải là link đầy đủ (bao gồm https://)\n• Bot tự động tìm URL trong đoạn text dài\n• Bot sẽ tự động download và gửi file video/audio trực tiếp\n• File: .mp4 (video) hoặc .mp3 (audio)',
           inline: false
         }
       ],
@@ -35,7 +35,20 @@ client.on(Events.InteractionCreate, async interaction => {
   }
   
   if (interaction.commandName !== 'ttv') return
-  const link = interaction.options.getString('link', true).trim()
+  let link = interaction.options.getString('link', true).trim()
+  
+  // Auto-parse URL từ text nếu không phải URL trực tiếp
+  if (!link.startsWith('http')) {
+    const urlRegex = /(https?:\/\/[^\s]+)/g
+    const urls = link.match(urlRegex)
+    if (urls && urls.length > 0) {
+      link = urls[0] // Lấy URL đầu tiên tìm thấy
+    } else {
+      await interaction.reply('Không tìm thấy URL hợp lệ trong text. Vui lòng cung cấp link TikTok/Douyin.')
+      return
+    }
+  }
+  
   await interaction.deferReply()
   try {
     const url = API_BASE + encodeURIComponent(link)
